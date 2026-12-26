@@ -3,6 +3,7 @@
 minimum_release_age = "7d"
 
 [tools]
+"github:jdx/arbitre" = "latest"
 "pipx:codespell" = "latest"
 "pipx:esptool" = "latest"
 prek = "latest"

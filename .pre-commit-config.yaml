@@ -53,7 +53,7 @@ repos:
     hooks:
       - id: codespell
         # WONT is the Telnet option verb (RFC 854) used by RFC 2217.
-        args: [--ignore-words-list=wont]
+        args: ["--ignore-words-list=wont,arbitre"]
 
   - repo: local
     hooks:
@@ -97,3 +97,11 @@ repos:
       - id: bandit
         args: [--quiet]
         exclude: (^|/)tests?/
+  # Lints the workflows as CI's admin-actionlint.yml does, with the tools in mise.toml (hq policies/project_standards.md)
+  - repo: local
+    hooks:
+      - id: arbitre
+        name: arbitre
+        entry: arbitre --profile correctness
+        language: system
+        files: ^\.github/workflows/
